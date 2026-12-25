@@ -11,7 +11,7 @@ jobs:
         with: {distribution: temurin, java-version: '17'}
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: '8.7'}
-      - run: unzip -o bro.zip
+      - run: unzip -o '*.zip'
       - run: gradle :app:assembleDebug --no-daemon
       - run: cp app/build/outputs/apk/debug/app-debug.apk bro-ai.apk
       - uses: softprops/action-gh-release@v2
